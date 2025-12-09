@@ -1,0 +1,171 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Trineo</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x24ABB3);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 50);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE.GridHelper(50,50);
+    //scene.add (gridHelper);
+
+    var helper = new THREE.PolarGridHelper(100, 16, 100, 64);
+    //scene.add(helper);
+
+    var axesHelper = new THREE.AxesHelper(500);
+    //scene.add(axesHelper);
+
+// Espacio para colocar los objetos
+
+    //Base
+var base = new THREE.BoxGeometry(30,1,15);
+var material1 = new THREE.MeshBasicMaterial({
+    color:0x6E4800, side: THREE.DoubleSide,
+})
+var mesh01 = new THREE.Mesh(base,material1);
+scene.add(mesh01);
+mesh01.position.set(0,0,0);
+
+//Laterales 1
+var lat1 = new THREE.BoxGeometry(15,8,1);
+var material01 = new THREE.MeshBasicMaterial({
+    color:0xE03928, side: THREE.DoubleSide,
+})
+var mesh02 = new THREE.Mesh(lat1,material01);
+scene.add(mesh02);
+mesh02.position.set(-7.5,4.5,7);
+
+var lat1 = new THREE.BoxGeometry(30,5,1);
+var mesh03 = new THREE.Mesh(lat1,material01);
+scene.add(mesh03);
+mesh03.position.set(0,3,7);
+
+//Laterales 2
+var late1 = new THREE.BoxGeometry(15,8,1);
+var mesh04 = new THREE.Mesh(late1,material01);
+scene.add(mesh04);
+mesh04.position.set(-7.5,4.5,-7);
+
+var late1 = new THREE.BoxGeometry(30,5,1);
+var mesh05 = new THREE.Mesh(late1,material01);
+scene.add(mesh05);
+mesh05.position.set(0,3,-7);
+
+//Lateral Bola1
+var bol1 = new THREE.CylinderGeometry(4, 4, 2, 50);
+var material3 = new THREE.MeshBasicMaterial({
+    color:0x87281A, side: THREE.DoubleSide,
+})
+var mesh06= new THREE.Mesh(bol1,material3);
+scene.add(mesh06);
+mesh06.position.set(-14,11,7);
+mesh06.rotation.set(1.6, 0, 0);
+
+var bol2 = new THREE.CylinderGeometry(3, 3, 2.1, 50);
+var material4 = new THREE.MeshBasicMaterial({
+    color:0xAD351D, side: THREE.DoubleSide,
+})
+var mesh07= new THREE.Mesh(bol2,material4);
+scene.add(mesh07);
+mesh07.position.set(-8,11,7);
+mesh07.rotation.set(1.6, 0, 0);
+
+var bol3 = new THREE.CylinderGeometry(2.5, 2.5, 1.5, 50);
+var mesh08= new THREE.Mesh(bol3,material3);
+scene.add(mesh08);
+mesh08.position.set(1,7,7);
+mesh08.rotation.set(1.6, 0, 0);
+
+//Lateral Bola 2
+var mesh09= new THREE.Mesh(bol1,material3);
+scene.add(mesh09);
+mesh09.position.set(-14,11,-7);
+mesh09.rotation.set(1.6, 0, 0);
+
+var mesh10= new THREE.Mesh(bol2,material4);
+scene.add(mesh10);
+mesh10.position.set(-8,11,-7);
+mesh10.rotation.set(1.6, 0, 0);
+
+var mesh11= new THREE.Mesh(bol3,material3);
+scene.add(mesh11);
+mesh11.position.set(1,7,-7);
+mesh11.rotation.set(1.6, 0, 0);
+
+//Respaldo
+var respaldo = new THREE.BoxGeometry(1,8,14.5);
+var mesh04 = new THREE.Mesh(respaldo,material3);
+scene.add(mesh04);
+mesh04.position.set(-14,4.5,0);
+
+//Delantera
+var delantera = new THREE.BoxGeometry(1,4,14.5);
+var mesh04 = new THREE.Mesh(delantera,material3);
+scene.add(mesh04);
+mesh04.position.set(14,2,0);
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+//////////////////////////
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html> 
